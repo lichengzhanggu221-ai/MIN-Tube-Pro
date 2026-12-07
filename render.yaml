@@ -1,12 +1,18 @@
-version: 1
 services:
   - type: web
-    name: studieeees
-    env: node
+    name: min-tube-pro
+    runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
+    healthCheckPath: /health
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
-        value: 16
+        value: 22
+      - key: RAPIDAPI_KEY_1
+        sync: false
+      - key: RAPIDAPI_KEY_2
+        sync: false
+      - key: RAPIDAPI_KEY_3
+        sync: false
